@@ -46,12 +46,3 @@ src/
 npm install
 npm run dev
 ```
-
-## Publicación en GitHub Pages
-
-El proyecto incluye el workflow `.github/workflows/deploy.yml` y configuración compatible con subrutas (`base: './'`, `HashRouter` y rutas relativas de MSW):
-
-1. Sube el repositorio a GitHub en la rama `main`.
-2. En el repositorio, entra a **Settings → Pages**.
-3. En **Source**, selecciona **GitHub Actions**.
-4. Cada push a `main` compilará y publicará automáticamente el sitio.
