@@ -22,14 +22,17 @@ const GET_TRAVEL_OPTIONS_QUERY = `
 `;
 
 export async function getTravelOptions(destinationId) {
-  if (window.__MOCK_FALLBACK__ || !('serviceWorker' in navigator)) {
+  const useLocalFallback =
+    !window.__MSW_NODE__ && (window.__MOCK_FALLBACK__ || !('serviceWorker' in navigator));
+
+  if (useLocalFallback) {
     return {
       flights: flights.filter((f) => f.destinationId === destinationId),
       hotels: hotels.filter((h) => h.destinationId === destinationId),
     };
   }
 
-  const response = await fetch('./graphql', {
+  const response = await fetch(new URL('./graphql', window.location.href).toString(), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
